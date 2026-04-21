@@ -4,12 +4,21 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import '../theme/app_theme.dart';
 import '../widgets/shared_widgets.dart';
+<<<<<<< HEAD
 import '../main.dart' show baseUrl;
 
 class SignupScreen extends StatefulWidget {
   final bool isMentor;
   final bool isAdmin;
   const SignupScreen({super.key, this.isMentor = false, this.isAdmin = false});
+=======
+
+const String _baseUrl = 'http://desktop-g7r83ta:5000';
+
+class SignupScreen extends StatefulWidget {
+  final bool isMentor;
+  const SignupScreen({super.key, this.isMentor = false});
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
 
   @override
   State<SignupScreen> createState() => _SignupScreenState();
@@ -19,7 +28,11 @@ class _SignupScreenState extends State<SignupScreen> {
   final _formKey = GlobalKey<FormState>();
   bool _loading = false;
 
+<<<<<<< HEAD
   // â”€â”€ Shared fields â”€â”€
+=======
+  // ── Shared fields ──
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
   final _fname    = TextEditingController();
   final _lname    = TextEditingController();
   final _email    = TextEditingController();
@@ -31,7 +44,11 @@ class _SignupScreenState extends State<SignupScreen> {
   final _linkedin = TextEditingController();
   Set<String> _skills = {};
 
+<<<<<<< HEAD
   // â”€â”€ Mentor-only fields â”€â”€
+=======
+  // ── Mentor-only fields ──
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
   final _designation       = TextEditingController();
   final _company           = TextEditingController();
   final _experienceYears   = TextEditingController();
@@ -41,10 +58,14 @@ class _SignupScreenState extends State<SignupScreen> {
   String _meetingMode      = 'online';
   Set<String> _mentorshipType = {};
 
+<<<<<<< HEAD
   // â”€â”€ Admin-only fields â”€â”€
   final _adminPhone = TextEditingController();
 
   // â”€â”€ Participant-only fields â”€â”€
+=======
+  // ── Participant-only fields ──
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
   final _branch      = TextEditingController();
   final _year        = TextEditingController();
   final _achievement = TextEditingController();
@@ -66,13 +87,18 @@ class _SignupScreenState extends State<SignupScreen> {
   void dispose() {
     for (final c in [_fname, _lname, _email, _password, _confirm, _bio, _phone,
         _github, _linkedin, _designation, _company, _experienceYears,
+<<<<<<< HEAD
         _availabilityHours, _portfolio, _branch, _year, _achievement, _leetcode,
         _adminPhone]) {
+=======
+        _availabilityHours, _portfolio, _branch, _year, _achievement, _leetcode]) {
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
       c.dispose();
     }
     super.dispose();
   }
 
+<<<<<<< HEAD
   Future<void> _showCreatedCard() async {
     if (!mounted) return;
     await showDialog(
@@ -98,6 +124,8 @@ class _SignupScreenState extends State<SignupScreen> {
     if (mounted) Navigator.pop(context);
   }
 
+=======
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _loading = true);
@@ -115,6 +143,7 @@ class _SignupScreenState extends State<SignupScreen> {
         'role':      widget.isMentor ? 'mentor' : 'participant',
       };
 
+<<<<<<< HEAD
       if (widget.isAdmin) {
         body['role']  = 'admin';
         body['phone'] = _adminPhone.text.trim();
@@ -124,6 +153,9 @@ class _SignupScreenState extends State<SignupScreen> {
         body.remove('linkedin');
         body.remove('skills');
       } else if (widget.isMentor) {
+=======
+      if (widget.isMentor) {
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
         body['designation']       = _designation.text.trim();
         body['company']           = _company.text.trim();
         body['experienceYears']   = int.tryParse(_experienceYears.text) ?? 0;
@@ -139,11 +171,19 @@ class _SignupScreenState extends State<SignupScreen> {
         body['leetcode']    = _leetcode.text.trim();
       }
 
+<<<<<<< HEAD
       print('>>> URL: $baseUrl/signup');
       print('>>> Body: ${jsonEncode(body)}');
 
       final res = await http.post(
         Uri.parse('$baseUrl/signup'),
+=======
+      print('>>> URL: $_baseUrl/signup');
+      print('>>> Body: ${jsonEncode(body)}');
+
+      final res = await http.post(
+        Uri.parse('$_baseUrl/signup'),
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode(body),
       );
@@ -154,7 +194,16 @@ class _SignupScreenState extends State<SignupScreen> {
       final resBody = jsonDecode(res.body);
       if (!mounted) return;
       if (res.statusCode == 200) {
+<<<<<<< HEAD
         await _showCreatedCard();
+=======
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text('Account created! You can now sign in 🎉',
+              style: GoogleFonts.dmSans(fontWeight: FontWeight.w600)),
+          backgroundColor: AppColors.green2,
+        ));
+        Navigator.pop(context);
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
       } else {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(resBody['message'] ?? 'Signup failed — status ${res.statusCode}'),
@@ -175,7 +224,10 @@ class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     final isMentor = widget.isMentor;
+<<<<<<< HEAD
     final isAdmin  = widget.isAdmin;
+=======
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
     return Scaffold(
       backgroundColor: AppColors.bg,
       appBar: AppBar(
@@ -183,7 +235,11 @@ class _SignupScreenState extends State<SignupScreen> {
         elevation: 0,
         leading: const BackButton(color: AppColors.text),
         title: Text(
+<<<<<<< HEAD
           widget.isAdmin ? 'Create Admin Account' : widget.isMentor ? 'Create Mentor Account' : 'Create Participant Account',
+=======
+          isMentor ? 'Create Mentor Account' : 'Create Participant Account',
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
           style: GoogleFonts.outfit(fontWeight: FontWeight.w700, fontSize: 17, color: AppColors.text),
         ),
         bottom: PreferredSize(
@@ -197,7 +253,11 @@ class _SignupScreenState extends State<SignupScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+<<<<<<< HEAD
             // â”€â”€ Header card â”€â”€
+=======
+            // ── Header card ──
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
@@ -209,9 +269,15 @@ class _SignupScreenState extends State<SignupScreen> {
                 Text(isMentor ? '🌟' : '🤝', style: const TextStyle(fontSize: 28)),
                 const SizedBox(width: 14),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+<<<<<<< HEAD
                   Text(isAdmin ? 'Admin Registration' : isMentor ? 'Mentor Registration' : 'Participant Registration',
                       style: GoogleFonts.outfit(fontWeight: FontWeight.w700, fontSize: 15, color: AppColors.text)),
                   Text(isAdmin ? 'Manage platform, users & settings' : isMentor ? 'Share your expertise and guide students'
+=======
+                  Text(isMentor ? 'Mentor Registration' : 'Participant Registration',
+                      style: GoogleFonts.outfit(fontWeight: FontWeight.w700, fontSize: 15, color: AppColors.text)),
+                  Text(isMentor ? 'Share your expertise and guide students'
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
                       : 'Find teammates and grow your skills',
                       style: GoogleFonts.dmSans(fontSize: 11, color: AppColors.muted)),
                 ])),
@@ -219,6 +285,7 @@ class _SignupScreenState extends State<SignupScreen> {
             ),
             const SizedBox(height: 24),
 
+<<<<<<< HEAD
 
             // â”€â”€ Non-admin fields â”€â”€
             if (!isAdmin) ...[
@@ -268,6 +335,40 @@ class _SignupScreenState extends State<SignupScreen> {
                   validator: (v) => v != _password.text ? 'Passwords do not match' : null),
             ],
             // â•â• MENTOR FIELDS â•â•
+=======
+            // ── Basic Info ──
+            _SectionLabel('Basic Info'),
+            _FieldRow(children: [
+              _AppField(ctrl: _fname, label: 'First Name', required: true),
+              _AppField(ctrl: _lname, label: 'Last Name',  required: true),
+            ]),
+            _AppField(ctrl: _email, label: 'Email', required: true, keyboard: TextInputType.emailAddress,
+                validator: (v) => (v != null && !v.contains('@')) ? 'Enter a valid email' : null),
+            _AppField(ctrl: _phone, label: 'Phone', keyboard: TextInputType.phone),
+            _AppField(ctrl: _bio, label: 'Bio', maxLines: 3),
+
+            // ── Password ──
+            _SectionLabel('Password'),
+            _AppField(ctrl: _password, label: 'Password', required: true, obscure: true,
+                validator: (v) => (v != null && v.length < 6) ? 'At least 6 characters' : null),
+            _AppField(ctrl: _confirm, label: 'Confirm Password', required: true, obscure: true,
+                validator: (v) => v != _password.text ? 'Passwords do not match' : null),
+
+            // ── Skills (shared) ──
+            _SectionLabel('Skills'),
+            _SkillsAutocomplete(
+              selected: _skills,
+              options: _skillOptions,
+              onChanged: (s) => setState(() => _skills = s),
+            ),
+
+            // ── Links (shared) ──
+            _SectionLabel('Links'),
+            _AppField(ctrl: _github,   label: 'GitHub',   prefix: 'github.com/'),
+            _AppField(ctrl: _linkedin, label: 'LinkedIn', prefix: 'linkedin.com/in/'),
+
+            // ══ MENTOR FIELDS ══
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
             if (isMentor) ...[
               _SectionLabel('Professional Details'),
               _AppField(ctrl: _designation, label: 'Designation', required: true,
@@ -312,7 +413,11 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
             ],
 
+<<<<<<< HEAD
             // â•â• PARTICIPANT FIELDS â•â•
+=======
+            // ══ PARTICIPANT FIELDS ══
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
             if (!isMentor) ...[
               _SectionLabel('Academic Details'),
               _FieldRow(children: [
@@ -338,7 +443,11 @@ class _SignupScreenState extends State<SignupScreen> {
                   child: _loading
                       ? const SizedBox(height: 20, width: 20,
                           child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+<<<<<<< HEAD
                       : Text(isAdmin ? 'Create Admin Account' : isMentor ? 'Create Mentor Account' : 'Create Participant Account',
+=======
+                      : Text('Create ${isMentor ? 'Mentor' : 'Participant'} Account',
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
                           style: GoogleFonts.dmSans(fontWeight: FontWeight.w700, fontSize: 15, color: Colors.white)),
                 ),
               ),
@@ -351,7 +460,11 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 }
 
+<<<<<<< HEAD
 // â”€â”€ Section label â”€â”€
+=======
+// ── Section label ──
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
 class _SectionLabel extends StatelessWidget {
   final String label;
   const _SectionLabel(this.label);
@@ -362,7 +475,11 @@ class _SectionLabel extends StatelessWidget {
   );
 }
 
+<<<<<<< HEAD
 // â”€â”€ Two-column row â”€â”€
+=======
+// ── Two-column row ──
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
 class _FieldRow extends StatelessWidget {
   final List<Widget> children;
   const _FieldRow({required this.children});
@@ -375,7 +492,11 @@ class _FieldRow extends StatelessWidget {
   );
 }
 
+<<<<<<< HEAD
 // â”€â”€ Text field â”€â”€
+=======
+// ── Text field ──
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
 class _AppField extends StatelessWidget {
   final TextEditingController ctrl;
   final String label;
@@ -431,7 +552,11 @@ class _AppField extends StatelessWidget {
   );
 }
 
+<<<<<<< HEAD
 // â”€â”€ Single dropdown â”€â”€
+=======
+// ── Single dropdown ──
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
 class _DropdownField extends StatelessWidget {
   final String label;
   final String value;
@@ -460,7 +585,11 @@ class _DropdownField extends StatelessWidget {
   );
 }
 
+<<<<<<< HEAD
 // â”€â”€ Multi-select chips â”€â”€
+=======
+// ── Multi-select chips ──
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
 class _MultiSelectField extends StatelessWidget {
   final String label;
   final List<String> options;
@@ -502,7 +631,11 @@ class _MultiSelectField extends StatelessWidget {
   );
 }
 
+<<<<<<< HEAD
 // â”€â”€ Skills autocomplete â”€â”€
+=======
+// ── Skills autocomplete ──
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
 class _SkillsAutocomplete extends StatefulWidget {
   final Set<String> selected;
   final List<String> options;
@@ -640,4 +773,8 @@ class _SkillsAutocompleteState extends State<_SkillsAutocomplete> {
       ]),
     );
   }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d

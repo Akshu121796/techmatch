@@ -7,7 +7,12 @@ import '../theme/app_theme.dart';
 import '../widgets/shared_widgets.dart';
 import 'login_screen.dart';
 import 'edit_profile_screen.dart';
+<<<<<<< HEAD
 import '../main.dart' show baseUrl;
+=======
+
+const String _baseUrl = 'http://desktop-g7r83ta:5000';
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -35,7 +40,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         return;
       }
       final res = await http.get(
+<<<<<<< HEAD
         Uri.parse('$baseUrl/me'),
+=======
+        Uri.parse('$_baseUrl/me'),
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
         headers: {'Authorization': 'Bearer $token'},
       );
       if (res.statusCode == 200) {

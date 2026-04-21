@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -7,6 +8,14 @@ import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../widgets/shared_widgets.dart';
 import '../main.dart' show baseUrl;
+=======
+import 'dart:math';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import '../models/models.dart';
+import '../theme/app_theme.dart';
+import '../widgets/shared_widgets.dart';
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
 
 class SwipeCard extends StatefulWidget {
   final Student profile;
@@ -261,10 +270,17 @@ class MatchPopup extends StatelessWidget {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 const Text('🎉', style: TextStyle(fontSize: 50)),
                 const SizedBox(height: 10),
+<<<<<<< HEAD
                 Text("It's a Match!", style: GoogleFonts.outfit(fontWeight: FontWeight.w800, fontSize: 28, color: AppColors.text)),
                 const SizedBox(height: 8),
                 Text(
                   'You and ${match.name} both want to collaborate!',
+=======
+                Text(isMentor ? 'Request Sent!' : "It's a Match!", style: GoogleFonts.outfit(fontWeight: FontWeight.w800, fontSize: 28, color: AppColors.text)),
+                const SizedBox(height: 8),
+                Text(
+                  isMentor ? 'Your request was sent to ${match.name}' : 'You and ${match.name} both want to collaborate!',
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
                   style: GoogleFonts.dmSans(fontSize: 13.5, color: AppColors.muted), textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 22),
@@ -287,7 +303,11 @@ class MatchPopup extends StatelessWidget {
                   Expanded(child: GradientButton(label: '💬 Open Chat', onTap: () {
                     onDismiss();
                     onOpenChat?.call(ChatMatch(
+<<<<<<< HEAD
                       id: match.id, userId: match.dbId, name: match.name, initials: match.initials,
+=======
+                      id: match.id, name: match.name, initials: match.initials,
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
                       color: match.color, domain: match.domain,
                       lastMsg: 'You matched! Say hello 👋', time: 'just now', unread: 1,
                     ));
@@ -303,14 +323,23 @@ class MatchPopup extends StatelessWidget {
 }
 
 class SwipeScreen extends StatefulWidget {
+<<<<<<< HEAD
   final Function(ChatMatch)? onOpenChat;
   final bool isMentor;
   const SwipeScreen({super.key, this.onOpenChat, this.isMentor = false});
+=======
+  final List<Student> profiles;
+  final Function(Student)? onMatch;
+  final Function(ChatMatch)? onOpenChat;
+  final bool isMentor;
+  const SwipeScreen({super.key, required this.profiles, this.onMatch, this.onOpenChat, this.isMentor = false});
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
   @override
   State<SwipeScreen> createState() => _SwipeScreenState();
 }
 
 class _SwipeScreenState extends State<SwipeScreen> {
+<<<<<<< HEAD
   String _filter   = 'All';
   bool   _browse   = false;
   List<Student> _allProfiles = [];
@@ -344,12 +373,25 @@ class _SwipeScreenState extends State<SwipeScreen> {
 
   List<Student> get _filtered =>
       _filter == 'All' ? _allProfiles : _allProfiles.where((p) => p.domain == _filter).toList();
+=======
+  String _filter = 'All';
+  List<Student> _queue = [];
+  Student? _matchPop;
+  final _rng = Random();
+
+  @override
+  void initState() { super.initState(); _queue = List.from(widget.profiles); }
+
+  List<Student> get _filtered =>
+      _filter == 'All' ? widget.profiles : widget.profiles.where((p) => p.domain == _filter).toList();
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
 
   void _onFilterChanged(String f) => setState(() { _filter = f; _queue = List.from(_filtered); });
 
   void _handleSwipe(bool liked) {
     if (_queue.isEmpty) return;
     final Student cur = _queue.first;
+<<<<<<< HEAD
     setState(() { _queue = _queue.skip(1).toList(); });
     if (liked && cur.dbId != null) _saveMatch(cur);
   }
@@ -367,10 +409,18 @@ class _SwipeScreenState extends State<SwipeScreen> {
         setState(() => _matchPop = other);
       }
     } catch (_) {}
+=======
+    if (liked && _rng.nextDouble() > 0.35) {
+      setState(() { _matchPop = cur; });
+      widget.onMatch?.call(cur);
+    }
+    setState(() { _queue = _queue.skip(1).toList(); });
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
   }
 
   @override
   Widget build(BuildContext context) {
+<<<<<<< HEAD
     if (_loading) return const Center(child: CircularProgressIndicator(color: AppColors.green1));
     return Stack(children: [
       Column(children: [
@@ -399,6 +449,16 @@ class _SwipeScreenState extends State<SwipeScreen> {
         const SizedBox(height: 16),
       ]),
       if (_matchPop != null) MatchPopup(match: _matchPop!, isMentor: widget.isMentor, onDismiss: () => setState(() => _matchPop = null), onOpenChat: widget.onOpenChat),
+=======
+    return Stack(children: [
+      Column(children: [
+        Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 12), child: FilterBar(active: _filter, onChanged: _onFilterChanged)),
+        Expanded(child: _queue.isEmpty ? _buildEmpty() : _buildStack()),
+        if (_queue.isNotEmpty) _buildButtons(),
+        const SizedBox(height: 16),
+      ]),
+      if (_matchPop != null) MatchPopup(match: _matchPop!, isMentor: widget.isMentor, onDismiss: () => setState(() => _matchPop = null)),
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
     ]);
   }
 
@@ -409,7 +469,11 @@ class _SwipeScreenState extends State<SwipeScreen> {
     const SizedBox(height: 4),
     Text('Check back later for new profiles', style: GoogleFonts.dmSans(fontSize: 13, color: AppColors.muted)),
     const SizedBox(height: 16),
+<<<<<<< HEAD
     GradientButton(label: '↺ Start Over', onTap: _loadParticipants),
+=======
+    GradientButton(label: '↺ Start Over', onTap: () => setState(() => _queue = List.from(_filtered))),
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
   ]));
 
   Widget _buildStack() => Padding(
@@ -442,6 +506,7 @@ class _SwipeScreenState extends State<SwipeScreen> {
     ]),
   );
 }
+<<<<<<< HEAD
 
 // ── Mode toggle button ──
 class _ModeBtn extends StatelessWidget {
@@ -853,3 +918,5 @@ class _ParticipantCardSheetState extends State<_ParticipantCardSheet> {
     );
   }
 }
+=======
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d

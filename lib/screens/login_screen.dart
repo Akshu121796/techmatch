@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+//const String _baseUrl = 'http://desktop-g7r83ta:5000';
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
@@ -5,8 +9,15 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
 import '../theme/app_theme.dart';
 import 'signup_screen.dart';
+<<<<<<< HEAD
 import 'admin_dashboard_screen.dart';
 import '../main.dart' show baseUrl;
+=======
+
+// Change to your server IP when running on a real device
+// For emulator use 10.0.2.2, for real device use your PC's local IP
+const String _baseUrl = 'http://desktop-g7r83ta:5000';
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
 
 // ── Role selection page ──
 class LoginScreen extends StatefulWidget {
@@ -169,17 +180,23 @@ class _SignInScreenState extends State<SignInScreen> {
     setState(() => _loading = true);
     try {
       final role = widget.isAdmin ? 'admin' : widget.isMentor ? 'mentor' : 'participant';
+<<<<<<< HEAD
       print('>>> Attempting login to: $baseUrl/login');
 print('>>> Email: ${_email.text.trim()}');
 print('>>> Role: $role');
       final res = await http.post(
         Uri.parse('$baseUrl/login'),
+=======
+      final res = await http.post(
+        Uri.parse('$_baseUrl/login'),
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode({'email': _email.text.trim(), 'password': _password.text, 'role': role}),
       );
       final body = jsonDecode(res.body);
       if (!mounted) return;
       if (res.statusCode == 200) {
+<<<<<<< HEAD
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('token', body['token']);
         await prefs.setString('userId', body['user']['id']);
@@ -195,6 +212,19 @@ print('>>> Role: $role');
           Navigator.pushReplacementNamed(context, '/home',
               arguments: {'isMentor': widget.isMentor, 'isAdmin': widget.isAdmin});
         }
+=======
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString('token', body['token']);
+  await prefs.setString('userId', body['user']['id']);
+  await prefs.setString('userRole', body['user']['role']);
+  await prefs.setString('firstName', body['user']['firstName'] ?? '');
+  await prefs.setString('lastName', body['user']['lastName'] ?? '');
+  await prefs.setString('email', body['user']['email'] ?? '');
+  print('>>> Token saved: ${body['token']}');
+  if (!mounted) return;
+  Navigator.pushReplacementNamed(context, '/home',
+      arguments: {'isMentor': widget.isMentor, 'isAdmin': widget.isAdmin});
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
       } else {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text(body['message'] ?? 'Login failed'),
@@ -356,7 +386,11 @@ print('>>> Role: $role');
             const SizedBox(height: 12),
             Center(child: GestureDetector(
               onTap: () => Navigator.push(context,
+<<<<<<< HEAD
                   MaterialPageRoute(builder: (_) => SignupScreen(isMentor: widget.isMentor, isAdmin: widget.isAdmin))),
+=======
+                  MaterialPageRoute(builder: (_) => SignupScreen(isMentor: widget.isMentor))),
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
               child: Text('No account? Create one →',
                   style: GoogleFonts.dmSans(fontSize: 13, color: AppColors.blue2, fontWeight: FontWeight.w600)),
             )),

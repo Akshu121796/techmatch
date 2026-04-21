@@ -17,7 +17,11 @@
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
+<<<<<<< HEAD
     "mongoose": "^9.3.1",
     "multer": "^2.1.1"
+=======
+    "mongoose": "^9.3.1"
+>>>>>>> 9929626036f1b7bb4deb6350ffe7c27d3754568d
   }
 }

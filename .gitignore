@@ -12,6 +12,9 @@
 .swiftpm/
 migrate_working_dir/
 
+server/node_modules/
+build/
+
 # IntelliJ related
 *.iml
 *.ipr
